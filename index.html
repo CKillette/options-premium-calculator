@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options Income Calculator: Covered Calls and Cash-Secured Puts</title>
+  <meta name="description" content="Free calculator for covered call and cash-secured put premium, break-even, return on capital and annualized return, with a payoff chart.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Options Income Calculator</h1>
+      <p class="lede">Work out premium, break-even, return on capital and annualized return for a covered call or a cash-secured put, and see the profit and loss at expiration.</p>
+    </header>
+
+    <div class="layout">
+      <form id="form" novalidate aria-label="Trade inputs">
+        <fieldset class="strategy">
+          <legend>Strategy</legend>
+          <label class="choice"><input type="radio" name="type" value="cashSecuredPut" checked> Cash-secured put</label>
+          <label class="choice"><input type="radio" name="type" value="coveredCall"> Covered call</label>
+        </fieldset>
+
+        <div class="grid">
+          <label>Stock price ($)
+            <input name="stockPrice" type="number" inputmode="decimal" step="0.01" min="0" value="50">
+          </label>
+          <label id="basisField" hidden>Your cost basis per share ($)
+            <input name="costBasis" type="number" inputmode="decimal" step="0.01" min="0" value="50">
+          </label>
+          <label>Strike price ($)
+            <input name="strike" type="number" inputmode="decimal" step="0.01" min="0" value="48">
+          </label>
+          <label>Premium per share ($)
+            <input name="premium" type="number" inputmode="decimal" step="0.01" min="0" value="1.20">
+          </label>
+          <label>Contracts
+            <input name="contracts" type="number" inputmode="numeric" step="1" min="1" value="1">
+          </label>
+          <label>Days to expiration
+            <input name="days" type="number" inputmode="numeric" step="1" min="1" value="30">
+          </label>
+          <label>Fee per contract ($)
+            <input name="fee" type="number" inputmode="decimal" step="0.01" min="0" value="0.65">
+          </label>
+        </div>
+      </form>
+
+      <section aria-live="polite" aria-label="Results">
+        <ul id="messages" class="messages"></ul>
+        <dl id="results" class="results"></dl>
+      </section>
+    </div>
+
+    <section class="chart-card">
+      <h2>Profit or loss at expiration</h2>
+      <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Profit and loss at expiration"></svg>
+    </section>
+
+    <footer>
+      <p><strong>Educational tool, not advice.</strong> Results assume the option is held to expiration and ignore taxes, early assignment, dividends, margin rules and any costs other than the flat fee you enter. Annualized figures are simple (not compounded) and assume you could repeat the trade at the same return, which is not guaranteed. Options involve risk, and you can lose more than the premium you collect.</p>
+      <p><a href="https://github.com/CKillette/options-premium-calculator">Source on GitHub</a></p>
+    </footer>
+  </main>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
